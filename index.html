@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hay Thazin Htay — Data &amp; Software Engineer</title>
+  <meta
+    name="description"
+    content="Personal portfolio of Hay Thazin Htay, an Computer Science undergraduate student specializing in Data Engineering, and Full-Stack Software Development."
+  />
+
+  <!-- Google Fonts: Instrument Serif (Headings) & Inter (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS Play CDN with Custom Editorial Design Tokens -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            alabaster: '#FAF9F6',
+            surface: '#FFFFFF',
+            charcoal: '#111827',
+            slate: '#4B5563',
+            navy: {
+              DEFAULT: '#1E3A8A',
+              dark: '#172554',
+              tint: '#EFF6FF',
+            },
+            hairline: '#E5E7EB',
+          },
+          fontFamily: {
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          maxWidth: {
+            editorial: '68rem',
+          },
+        },
+      },
+    };
+  </script>
+  <script>
+    (function () {
+      var theme = null;
+      try {
+        theme = localStorage.getItem('portfolio-theme');
+      } catch (error) {
+        theme = null;
+      }
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+          ? 'dark'
+          : 'light';
+      }
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+
+  <!-- Custom Editorial Styles & Reveal Transitions -->
+  <link rel="stylesheet" href="./styles/main.css" />
+
+  <!-- Modular Portfolio Data & Scripts (defer preserves execution order and works over HTTP & file://) -->
+  <script defer src="./data/portfolio.js"></script>
+  <script defer src="./scripts/render.js"></script>
+  <script defer src="./scripts/main.js"></script>
+</head>
+<body class="bg-[#FAF9F6] text-[#111827] font-sans antialiased">
+  <!-- Skip Link for Keyboard Accessibility -->
+  <a
+    href="#home"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-[#1E3A8A] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white focus:shadow-sm"
+  >
+    Skip to main content
+  </a>
+
+  <!-- 1. Sticky Glassmorphic Navbar -->
+  <header
+    id="site-header"
+    class="sticky top-0 z-40 w-full border-b border-[#E5E7EB] bg-[#FAF9F6]/85 backdrop-blur-md transition-colors duration-200"
+  >
+    <div class="mx-auto flex h-16 max-w-editorial items-center justify-between px-6 lg:px-8">
+      <!-- Brand / Monogram -->
+      <a
+        href="#home"
+        id="nav-brand"
+        class="group flex items-center gap-2.5 text-[#111827] focus:outline-none"
+      >
+        <span
+          class="flex h-8 w-8 items-center justify-center rounded-md border border-[#E5E7EB] bg-white font-serif text-lg tracking-tight text-[#1E3A8A] transition-colors group-hover:border-[#1E3A8A]"
+          id="nav-monogram"
+        >
+          AM
+        </span>
+        <span class="text-sm font-medium tracking-tight text-[#111827]" id="nav-name">
+          Hay Thazin Htay
+        </span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav aria-label="Primary navigation" class="hidden xl:flex items-center gap-3">
+        <ul id="desktop-nav-links" class="flex items-center gap-3 text-sm text-[#4B5563]">
+          <!-- Populated dynamically from data/portfolio.js -->
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <nav class="section-stepper" aria-label="Section controls">
+          <button id="section-previous" class="icon-button" type="button" aria-label="Previous section" title="Previous section">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+          </button>
+          <button id="section-next" class="icon-button" type="button" aria-label="Next section" title="Next section">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+          </button>
+        </nav>
+        <button id="view-all-toggle" class="header-button" type="button" aria-pressed="false">
+          <span id="view-all-label">View All (Scroll)</span>
+        </button>
+        <button id="theme-toggle" class="header-button theme-button" type="button" aria-label="Switch to dark mode">
+          <span aria-hidden="true">◐</span>
+          <span id="theme-toggle-label">Dark mode</span>
+        </button>
+        <button
+          id="mobile-menu-toggle"
+          type="button"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          class="icon-button mobile-menu-toggle"
+        >
+          <svg id="menu-icon-open" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+          <svg id="menu-icon-close" class="hidden h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav
+      id="mobile-menu"
+      aria-label="Mobile navigation"
+      class="hidden border-t border-[#E5E7EB] bg-[#FAF9F6]/95 backdrop-blur-md xl:hidden"
+    >
+      <ul id="mobile-nav-links" class="mx-auto flex max-w-editorial flex-col px-6 py-4 space-y-1">
+        <!-- Populated dynamically from data/portfolio.js -->
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 2. Home (Hero) Section -->
+    <section
+      id="home"
+      data-section-view
+      class="border-b border-[#E5E7EB] py-20 sm:py-28 lg:py-32"
+    >
+      <div id="hero-container" class="mx-auto max-w-editorial px-6 lg:px-8">
+        <!-- Populated by scripts/render.js -->
+      </div>
+    </section>
+
+    <!-- 3. About Section -->
+    <section
+      id="about"
+      data-section-view
+      class="section-anchor border-b border-[#E5E7EB] py-20 sm:py-24"
+    >
+      <div id="about-container" class="mx-auto max-w-editorial px-6 lg:px-8">
+        <!-- Populated by scripts/render.js -->
+      </div>
+    </section>
+
+    <!-- 4. Skills Section -->
+    <section
+      id="skills"
+      data-section-view
+      class="section-anchor border-b border-[#E5E7EB] py-20 sm:py-24"
+    >
+      <div id="skills-container" class="mx-auto max-w-editorial px-6 lg:px-8">
+        <!-- Populated by scripts/render.js -->
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section
+      id="projects"
+      data-section-view
+      class="section-anchor border-b border-[#E5E7EB] py-20 sm:py-24"
+    >
+      <div id="projects-container" class="mx-auto max-w-editorial px-6 lg:px-8">
+        <!-- Populated by scripts/render.js -->
+      </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section
+      id="experience"
+      data-section-view
+      class="section-anchor border-b border-[#E5E7EB] py-20 sm:py-24"
+    >
+      <div id="experience-container" class="mx-auto max-w-editorial px-6 lg:px-8">
+        <!-- Populated by scripts/render.js -->
+      </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section
+      id="certifications"
+      data-section-view
+      class="section-anchor border-b border-[#E5E7EB] py-20 sm:py-24"
+    >
+      <div id="certifications-container" class="mx-auto max-w-editorial px-6 lg:px-8">
+        <!-- Populated by scripts/render.js -->
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section
+      id="contact"
+      data-section-view
+      class="section-anchor py-20 sm:py-24"
+    >
+      <div id="contact-container" class="mx-auto max-w-editorial px-6 lg:px-8">
+        <!-- Populated by scripts/render.js -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimalist Editorial Footer -->
+  <footer class="border-t border-[#E5E7EB] bg-[#FAF9F6] py-10">
+    <div id="footer-container" class="mx-auto max-w-editorial px-6 lg:px-8">
+      <!-- Populated by scripts/render.js -->
+    </div>
+  </footer>
+</body>
+</html>
