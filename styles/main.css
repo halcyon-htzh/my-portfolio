@@ -659,10 +659,10 @@ main > [data-section-view].is-entering-backward .home-profile-card {
   content: '';
   position: absolute;
   z-index: 2;
-  top: 0.45rem;
-  right: 0.45rem;
-  width: 1.0rem;
-  height: 1.0rem;
+  top: 0.4rem;
+  right: 0.4rem;
+  width: 0.8rem;
+  height: 0.8rem;
   pointer-events: none;
   opacity: 0.68;
   background-color: var(--accent);
