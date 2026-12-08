@@ -339,7 +339,7 @@
       eyebrow: '06 / Contact',
       title: "Let's build something dependable.",
       description:
-        'I am always glad to connect regarding Data Engineering, Backend Architecture, or Full-Stack Software Engineering opportunitiesâ€”as well as thoughtful technical collaborations.',
+        'I am always glad to connect regarding Data Engineering, Backend Architecture, or Full-Stack Software Engineering opportunities as well as thoughtful technical collaborations.',
       email: 'haythazinhtay2006@gmail.com',
       links: [
         {
