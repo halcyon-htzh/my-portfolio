@@ -1,0 +1,337 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hay Thazin Htay â€” Data &amp; Software Engineer</title>
+  <meta
+    name="description"
+    content="Personal portfolio of Hay Thazin Htay, a Computer Science undergraduate student specializing in Data Engineering and Full-Stack Software Development."
+  />
+
+  <!-- Google Fonts: Instrument Serif (Headings), Inter (Body) & JetBrains Mono (System Motifs) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS Play CDN with Custom Editorial Design Tokens -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            alabaster: '#FAF9F6',
+            surface: '#FFFFFF',
+            charcoal: '#111827',
+            slate: '#4B5563',
+            navy: {
+              DEFAULT: '#1E3A8A',
+              dark: '#172554',
+              tint: '#EFF6FF',
+            },
+            hairline: '#E5E7EB',
+          },
+          fontFamily: {
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          maxWidth: {
+            editorial: '74rem',
+          },
+        },
+      },
+    };
+  </script>
+  <script>
+    (function () {
+      var theme = null;
+      try {
+        theme = localStorage.getItem('portfolio-theme');
+      } catch (error) {
+        theme = null;
+      }
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = 'dark';
+      }
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+
+  <!-- Custom 3D Spatial & Executive Engineering Showcase Styles -->
+  <link rel="stylesheet" href="./styles/main.css" />
+
+  <!-- Modular Portfolio Data & Scripts -->
+  <script defer src="./data/portfolio.js"></script>
+  <script defer src="./scripts/render.js"></script>
+  <script defer src="./scripts/main.js"></script>
+</head>
+<body class="font-sans antialiased">
+  <!-- 3D Spatial Canvas, Perspective Grid & Studio Grain Backdrop -->
+  <div class="site-backdrop" aria-hidden="true">
+    <div class="site-perspective-floor"></div>
+    <div class="site-grid-pattern"></div>
+    <canvas id="spatial-3d-canvas" class="site-3d-canvas"></canvas>
+    <div class="site-ambient-glow site-ambient-glow--primary"></div>
+    <div class="site-ambient-glow site-ambient-glow--secondary"></div>
+    <div class="site-ambient-glow site-ambient-glow--center"></div>
+    <div class="site-noise-overlay"></div>
+  </div>
+
+  <!-- Skip Link for Keyboard Accessibility -->
+  <a
+    href="#home"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-[#1E3A8A] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white focus:shadow-sm"
+  >
+    Skip to main content
+  </a>
+
+  <!-- 1. Sticky Glassmorphic Navbar -->
+  <header
+    id="site-header"
+    class="sticky top-0 z-40 w-full border-b transition-colors duration-200"
+  >
+    <div class="header-progress-track" aria-hidden="true">
+      <div id="section-progress-bar" class="header-progress-fill"></div>
+    </div>
+
+    <div class="mx-auto flex h-16 max-w-editorial items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+      <!-- Brand / 3D Monogram -->
+      <a
+        href="#home"
+        id="nav-brand"
+        class="group flex shrink-0 items-center gap-2.5 focus:outline-none"
+      >
+        <span
+          class="brand-monogram flex h-8 min-w-[2.7rem] items-center justify-center rounded-md px-2 font-mono text-xs font-semibold tracking-wider transition-all"
+          id="nav-monogram"
+        >
+          HTZH
+        </span>
+        <div class="hidden sm:flex flex-col leading-none">
+          <span class="text-sm font-semibold tracking-tight" id="nav-name">
+            Hay Thazin Htay
+          </span>
+          <span class="mt-0.5 font-mono text-[10px] tracking-wider opacity-65">
+            DATA · SYSTEMS
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav aria-label="Primary navigation" class="hidden lg:flex items-center">
+        <ul id="desktop-nav-links" class="flex items-center gap-0.5 text-sm">
+          <!-- Populated dynamically from data/portfolio.js -->
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <!-- Command Palette Trigger -->
+        <button
+          id="cmd-palette-trigger"
+          class="header-button cmd-trigger"
+          type="button"
+          aria-label="Open quick command palette (Ctrl+K)"
+          title="Quick Command Palette (Ctrl+K)"
+        >
+          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <span class="hidden md:inline">Quick Jump</span>
+          <kbd class="kbd-chip hidden sm:inline-flex">Ctrl K</kbd>
+        </button>
+
+        <span id="section-counter" class="section-counter hidden md:inline-flex font-mono" aria-live="polite">
+          01/07
+        </span>
+        <nav class="section-stepper" aria-label="Section controls">
+          <button id="section-previous" class="icon-button" type="button" aria-label="Previous section" title="Previous section (Left Arrow)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+          </button>
+          <button id="section-next" class="icon-button" type="button" aria-label="Next section" title="Next section (Right Arrow)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+          </button>
+        </nav>
+        <button id="blueprint-toggle" class="icon-button" type="button" aria-pressed="false" aria-label="Toggle Blueprint X-Ray Mode" title="Toggle Systems Blueprint X-Ray Mode (Ctrl+B)">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="2" />
+            <path d="M3 9h18M9 21V9" />
+          </svg>
+        </button>
+        <button id="theme-toggle" class="icon-button theme-button" type="button" aria-label="Switch to light mode" title="Switch theme">
+          <svg id="theme-icon-sun" class="hidden" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg id="theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+        </button>
+        <button
+          id="mobile-menu-toggle"
+          type="button"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          class="icon-button mobile-menu-toggle"
+        >
+          <svg id="menu-icon-open" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+          <svg id="menu-icon-close" class="hidden h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav
+      id="mobile-menu"
+      aria-label="Mobile navigation"
+      class="hidden border-t backdrop-blur-md lg:hidden"
+    >
+      <ul id="mobile-nav-links" class="mx-auto flex max-w-editorial flex-col px-6 py-4 space-y-1">
+        <!-- Populated dynamically from data/portfolio.js -->
+      </ul>
+    </nav>
+  </header>
+
+  <div id="page-transition-fx" class="page-transition-fx" aria-hidden="true">
+    <div class="page-transition-beam"></div>
+    <div class="page-transition-grid"></div>
+  </div>
+
+  <main class="relative z-10">
+    <!-- 2. Home (Hero) Section -->
+    <section
+      id="home"
+      data-section-view
+      class="section-shell border-b py-14 sm:py-20 lg:py-24"
+    >
+      <button class="section-corner-icon" type="button" aria-label="Show section note" aria-expanded="false"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="corner-orbit" d="M20 3.5 23.8 15.4 36.5 20 23.8 24.6 20 36.5 16.2 24.6 3.5 20 16.2 15.4Z"/><circle cx="20" cy="20" r="3.3"/></svg><span class="corner-note" aria-hidden="true">Welcome to my portfolio</span></button><div id="hero-container" class="mx-auto w-full max-w-editorial px-4 sm:px-6 lg:px-8">
+        <!-- Populated by scripts/render.js -->
+      </div>
+    </section>
+
+    <!-- 3. About Section -->
+    <section
+      id="about"
+      data-section-view
+      class="section-shell section-anchor border-b py-16 sm:py-24"
+    >
+      <button class="section-corner-icon" type="button" aria-label="Show section note" aria-expanded="false"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="corner-orbit" d="M20 3.5 23.8 15.4 36.5 20 23.8 24.6 20 36.5 16.2 24.6 3.5 20 16.2 15.4Z"/><circle cx="20" cy="20" r="3.3"/></svg><span class="corner-note" aria-hidden="true">A little about how I work</span></button><div id="about-container" class="mx-auto w-full max-w-editorial px-4 sm:px-6 lg:px-8">
+        <!-- Populated by scripts/render.js -->
+      </div>
+    </section>
+
+    <!-- 4. Skills Section -->
+    <section
+      id="skills"
+      data-section-view
+      class="section-shell section-anchor border-b py-16 sm:py-24"
+    >
+      <button class="section-corner-icon" type="button" aria-label="Show section note" aria-expanded="false"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="corner-orbit" d="M20 3.5 23.8 15.4 36.5 20 23.8 24.6 20 36.5 16.2 24.6 3.5 20 16.2 15.4Z"/><circle cx="20" cy="20" r="3.3"/></svg><span class="corner-note" aria-hidden="true">Tools I am learning and using</span></button><div id="skills-container" class="mx-auto w-full max-w-editorial px-4 sm:px-6 lg:px-8">
+        <!-- Populated by scripts/render.js -->
+      </div>
+    </section>
+
+    <!-- 5. Projects Section -->
+    <section
+      id="projects"
+      data-section-view
+      class="section-shell section-anchor border-b py-16 sm:py-24"
+    >
+      <button class="section-corner-icon" type="button" aria-label="Show section note" aria-expanded="false"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="corner-orbit" d="M20 3.5 23.8 15.4 36.5 20 23.8 24.6 20 36.5 16.2 24.6 3.5 20 16.2 15.4Z"/><circle cx="20" cy="20" r="3.3"/></svg><span class="corner-note" aria-hidden="true">What I am building next</span></button><div id="projects-container" class="mx-auto w-full max-w-editorial px-4 sm:px-6 lg:px-8">
+        <!-- Populated by scripts/render.js -->
+      </div>
+    </section>
+
+    <!-- 6. Experience Section -->
+    <section
+      id="experience"
+      data-section-view
+      class="section-shell section-anchor border-b py-16 sm:py-24"
+    >
+      <button class="section-corner-icon" type="button" aria-label="Show section note" aria-expanded="false"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="corner-orbit" d="M20 3.5 23.8 15.4 36.5 20 23.8 24.6 20 36.5 16.2 24.6 3.5 20 16.2 15.4Z"/><circle cx="20" cy="20" r="3.3"/></svg><span class="corner-note" aria-hidden="true">My learning journey so far</span></button><div id="experience-container" class="mx-auto w-full max-w-editorial px-4 sm:px-6 lg:px-8">
+        <!-- Populated by scripts/render.js -->
+      </div>
+    </section>
+
+    <!-- 7. Certifications Section -->
+    <section
+      id="certifications"
+      data-section-view
+      class="section-shell section-anchor border-b py-16 sm:py-24"
+    >
+      <button class="section-corner-icon" type="button" aria-label="Show section note" aria-expanded="false"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="corner-orbit" d="M20 3.5 23.8 15.4 36.5 20 23.8 24.6 20 36.5 16.2 24.6 3.5 20 16.2 15.4Z"/><circle cx="20" cy="20" r="3.3"/></svg><span class="corner-note" aria-hidden="true">Credentials earned along the way</span></button><div id="certifications-container" class="mx-auto w-full max-w-editorial px-4 sm:px-6 lg:px-8">
+        <!-- Populated by scripts/render.js -->
+      </div>
+    </section>
+
+    <!-- 8. Contact Section -->
+    <section
+      id="contact"
+      data-section-view
+      class="section-shell section-anchor py-16 sm:py-24"
+    >
+      <button class="section-corner-icon" type="button" aria-label="Show section note" aria-expanded="false"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="corner-orbit" d="M20 3.5 23.8 15.4 36.5 20 23.8 24.6 20 36.5 16.2 24.6 3.5 20 16.2 15.4Z"/><circle cx="20" cy="20" r="3.3"/></svg><span class="corner-note" aria-hidden="true">Connect with me</span></button><div id="contact-container" class="mx-auto w-full max-w-editorial px-4 sm:px-6 lg:px-8">
+        <!-- Populated by scripts/render.js -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimalist Editorial Footer -->
+  <footer class="relative z-10 border-t py-8">
+    <div id="footer-container" class="mx-auto max-w-editorial px-4 sm:px-6 lg:px-8">
+      <!-- Populated by scripts/render.js -->
+    </div>
+  </footer>
+
+  <!-- Command Palette Modal (Ctrl+K / Cmd+K) -->
+  <div
+    id="command-palette"
+    class="cmd-overlay hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="cmd-palette-title"
+  >
+    <div class="cmd-backdrop" data-cmd-close></div>
+    <div class="cmd-dialog" role="document">
+      <div class="cmd-input-row">
+        <svg class="h-4 w-4 shrink-0 text-[#1E3A8A]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
+        </svg>
+        <h2 id="cmd-palette-title" class="sr-only">Command Palette</h2>
+        <input
+          id="cmd-palette-input"
+          type="text"
+          class="cmd-input"
+          placeholder="Type a section, skill, or action (e.g. skills, python, theme, email)..."
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button type="button" class="kbd-chip cursor-pointer" data-cmd-close>ESC</button>
+      </div>
+      <ul id="cmd-palette-list" class="cmd-list" role="listbox" aria-label="Available commands">
+        <!-- Populated dynamically by scripts/main.js -->
+      </ul>
+      <div class="cmd-footer">
+        <span><kbd class="kbd-chip">â†‘</kbd> <kbd class="kbd-chip">â†“</kbd> navigate</span>
+        <span><kbd class="kbd-chip">Enter</kbd> execute</span>
+        <span><kbd class="kbd-chip">Esc</kbd> close</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
+
